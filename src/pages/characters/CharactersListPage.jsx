@@ -1,6 +1,9 @@
 import CharacterListCard from "../../components/CharacterListCard";
+import { useFavourites } from "../../contexts/FavouriteContext";
 
-export default function CharactersListPage({ characters, page, prevPage, nextPage, addFavouriteCard, removeFavouriteCard, isFavouriteCard }) {
+export default function CharactersListPage({ characters, page, prevPage, nextPage }) {
+    const { addFavouriteCard, removeFavouriteCard, isFavouriteCard } = useFavourites();
+
     return (
         <main className="container">
             <header>

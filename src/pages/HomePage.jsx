@@ -1,14 +1,8 @@
-import { Link } from "react-router-dom";
-import { useCount } from "../contexts/CountContext";
-import { useState } from "react";
-
 import CharacterListCard from "../components/CharacterListCard";
+import { useFavourites } from "../contexts/FavouriteContext";
 
-
-export default function HomePage({ characters, favouriteCards, addFavouriteCard, removeFavouriteCard, isFavouriteCard }) {
-    const [data, setData] = useCount();
-
-    // metti in una variabile la lista dei personaggi preferiti dove per ogni personaggio controlla se il suo id sia presente nella lista dei favrourites che hai ricevuto
+export default function HomePage({ characters }) {
+    const { favouriteCards, addFavouriteCard, removeFavouriteCard, isFavouriteCard } = useFavourites();
     const favouriteCharacters = characters.filter(singleCharacter => favouriteCards.includes(singleCharacter.id))
 
     return (
@@ -18,9 +12,6 @@ export default function HomePage({ characters, favouriteCards, addFavouriteCard,
                     <br />
                     <span className="text-accent">Rick and Morty</span>
                     <br />
-                    <span>
-                        Prodotti nel carrello:  {data.cartProducts}
-                    </span>
                 </h1>
 
                 {
@@ -46,14 +37,9 @@ export default function HomePage({ characters, favouriteCards, addFavouriteCard,
                                         />
                                     ))}
                                 </section>
-
                             </>
                         )
                 }
-
-
-
-
                 {/* 
                 <div className="hero-actions">
                     <Link to="/characters" className="btn btn-large">

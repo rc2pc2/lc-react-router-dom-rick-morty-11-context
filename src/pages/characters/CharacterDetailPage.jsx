@@ -2,14 +2,14 @@ import axios from "axios";
 import { useState, useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import CharacterDetailCard from "../../components/CharacterDetailCard";
-import { useCount } from "../../contexts/CountContext";
+import { useFavourites } from "../../contexts/FavouriteContext";
 
-
-export default function CharacterDetailPage({ addFavouriteCard, removeFavouriteCard, isFavouriteCard }) {
-    const [data] = useCount();
+export default function CharacterDetailPage() {
     const { id } = useParams();
     const [character, setCharacter] = useState();
     const navigate = useNavigate();
+    const { favouriteCards, addFavouriteCard, removeFavouriteCard, isFavouriteCard } = useFavourites();
+
 
     function fetchCharacter() {
         axios.get(`https://rickandmortyapi.com/api/character/${id}`)
@@ -31,9 +31,6 @@ export default function CharacterDetailPage({ addFavouriteCard, removeFavouriteC
                     <h1>
                         Single Character Page : {character.name}, {character.species},  {character.status}
                     </h1>
-                    <h3>
-                        {data.darkMode ? 'dark mode attiva' : 'dark mode inattiva'}
-                    </h3>
 
                     <CharacterDetailCard
                         character={character}

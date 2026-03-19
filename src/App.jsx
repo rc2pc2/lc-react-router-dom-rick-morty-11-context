@@ -1,9 +1,8 @@
 import { useState, useEffect } from "react";
-import axios from "axios";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import axios from "axios";
 
-
-import { CountProvider } from './contexts/CountContext';
+import { FavouriteProvider } from "./contexts/FavouriteContext";
 import DefaultLayout from "./layouts/DefaultLayout";
 import HomePage from "./pages/HomePage";
 import NotFound from "./pages/NotFound";
@@ -12,7 +11,6 @@ import CharacterDetailPage from "./pages/characters/CharacterDetailPage";
 import AboutPage from "./pages/AboutPage";
 
 export default function App() {
-  const [favouriteCards, setFavouriteCards] = useState([]);
   const [characters, setCharacters] = useState([]);
   const [page, setPage] = useState(1);
 
@@ -36,56 +34,24 @@ export default function App() {
     }
   }
 
-  const addFavouriteCard = id => {
-    setFavouriteCards((oldFavourites) =>
-      oldFavourites.includes(id) ? oldFavourites : [...oldFavourites, id]
-      // if (oldFavourites.includes(id)) {
-      //   return oldFavourites;
-      // } else {
-      //   return [...oldFavourites, id]
-      // }
-    )
-  }
-
-  const removeFavouriteCard = id => {
-    setFavouriteCards((oldFavourites) =>
-      oldFavourites.includes(id) ? oldFavourites.filter((favouriteId) => favouriteId !== id) : oldFavourites)
-  }
-
-  const isFavouriteCard = id => favouriteCards.includes(id);
-
   return (
-    <CountProvider>
+    <FavouriteProvider>
       <BrowserRouter>
         <Routes>
           <Route element={<DefaultLayout />}>
-            <Route path="/" element={<HomePage
-              characters={characters}
-              favouriteCards={favouriteCards}
-              addFavouriteCard={addFavouriteCard}
-              removeFavouriteCard={removeFavouriteCard}
-              isFavouriteCard={isFavouriteCard}
-            />} />
+            <Route path="/" element={<HomePage characters={characters} />} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/characters" element={< CharactersListPage
               characters={characters}
               page={page}
               prevPage={prevPage}
               nextPage={nextPage}
-              addFavouriteCard={addFavouriteCard}
-              removeFavouriteCard={removeFavouriteCard}
-              isFavouriteCard={isFavouriteCard}
-
             />} />
-            <Route path="/characters/:id" element={< CharacterDetailPage
-              addFavouriteCard={addFavouriteCard}
-              removeFavouriteCard={removeFavouriteCard}
-              isFavouriteCard={isFavouriteCard}
-            />} />
+            <Route path="/characters/:id" element={< CharacterDetailPage />} />
             <Route path="*" element={< NotFound />} />
           </Route>
         </Routes>
       </BrowserRouter>
-    </CountProvider>
+    </FavouriteProvider>
   )
 }

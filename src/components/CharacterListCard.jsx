@@ -1,6 +1,9 @@
 import { Link } from "react-router-dom";
+import { useFavourites } from "../contexts/FavouriteContext";
 
-export default function CharacterListCard({ character, addFavouriteCard, removeFavouriteCard, isFavouriteCard }) {
+export default function CharacterListCard({ character }) {
+
+    const { addFavouriteCard, removeFavouriteCard, isFavouriteCard } = useFavourites();
 
     // @ funzione che controlli se sono favourite oppure no
     const isFavourite = isFavouriteCard(character.id);
